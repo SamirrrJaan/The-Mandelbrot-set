@@ -3,12 +3,12 @@ import javax.swing.*;
 import java.awt.image.BufferedImage;
 import java.io.File;
 import java.io.IOException;
+import java.util.Arrays;
 
 public class Image {
     int width;
     int height;
     private BufferedImage img;
-    private File f;
     public Image(int width, int height) {
         this.width = width;
         this.height = height;
@@ -16,13 +16,11 @@ public class Image {
     }
 
     public void setPixel(int x, int y, int col) {
-        if((x <= width/3) && (x >= -width*2/3) && (y >= -height/2) && (y <= height/2)) {
-            img.setRGB(x + width*2/3,-y + height/2,col);
-        }
+        img.setRGB(x, y ,col);
     }
 
-    public void createImage() throws IOException {
-        f = new File("Mandelbrot.png");
+    public void createImage(String[] params) throws IOException {
+        File f = new File("Mandelbrot" + Arrays.toString(params) + ".png");
         ImageIO.write(img, "PNG", f);
     }
 }
